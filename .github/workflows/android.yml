@@ -248,6 +248,10 @@ jobs:
       - name: Test the changed parts of the app
         run: |
           ./gradlew :app:testStandardDebugUnitTest \
+            --tests "com.x8bit.bitwarden.ui.auth.feature.landing.LandingScreenTest" \
+            --tests "com.x8bit.bitwarden.ui.auth.feature.login.LoginScreenTest" \
+            --tests "com.x8bit.bitwarden.ui.auth.feature.startregistration.StartRegistrationScreenTest" \
+            --tests "com.x8bit.bitwarden.ui.auth.feature.vaultunlock.VaultUnlockScreenTest" \
             --tests "com.x8bit.bitwarden.ui.platform.feature.settings.other.*" \
             --tests "com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.pendingrequests.*" \
             --tests "com.x8bit.bitwarden.data.platform.manager.network.NetworkConnectionManagerTest" \
