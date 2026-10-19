@@ -14,6 +14,7 @@ fun EntryProviderScope<SettingsGraph>.accountSecurityDestination(
     onNavigateToPendingRequests: () -> Unit,
     onNavigateToSetupUnlockScreen: () -> Unit,
     onNavigateToManageDevices: () -> Unit,
+    onNavigateToKdfSettings: () -> Unit,
 ) {
     pushEntry<SettingsGraph.AccountSecurityRoute> {
         AccountSecurityScreen(
@@ -22,6 +23,7 @@ fun EntryProviderScope<SettingsGraph>.accountSecurityDestination(
             onNavigateToPendingRequests = onNavigateToPendingRequests,
             onNavigateToSetupUnlockScreen = onNavigateToSetupUnlockScreen,
             onNavigateToManageDevices = onNavigateToManageDevices,
+            onNavigateToKdfSettings = onNavigateToKdfSettings,
         )
     }
 }

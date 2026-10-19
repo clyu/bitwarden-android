@@ -20,6 +20,8 @@ import com.x8bit.bitwarden.ui.platform.feature.settings.about.navigateToAbout
 import com.x8bit.bitwarden.ui.platform.feature.settings.about.navigateToPreAuthAbout
 import com.x8bit.bitwarden.ui.platform.feature.settings.about.preAuthAboutDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.accountSecurityDestination
+import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.kdfsettings.kdfSettingsDestination
+import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.kdfsettings.navigateToKdfSettings
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.navigateToAccountSecurity
 import com.x8bit.bitwarden.ui.platform.feature.settings.appearance.appearanceDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.appearance.navigateToAppearance
@@ -89,7 +91,10 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
         onNavigateToPendingRequests = onNavigateToPendingRequests,
         onNavigateToSetupUnlockScreen = onNavigateToSetupUnlockScreen,
         onNavigateToManageDevices = onNavigateToManageDevices,
+        onNavigateToKdfSettings = { navigationController.navigateToKdfSettings() },
     )
+    // The encryption key settings of this fork, which upstream has only in the web vault.
+    kdfSettingsDestination(onNavigateBack = { navigationController.navigateBack() })
     appearanceDestination(
         onNavigateBack = { navigationController.navigateBack() },
     )
