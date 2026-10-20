@@ -15,6 +15,7 @@ fun EntryProviderScope<SettingsGraph>.accountSecurityDestination(
     onNavigateToSetupUnlockScreen: () -> Unit,
     onNavigateToManageDevices: () -> Unit,
     onNavigateToKdfSettings: () -> Unit,
+    onNavigateToChangeMasterPassword: () -> Unit,
 ) {
     pushEntry<SettingsGraph.AccountSecurityRoute> {
         AccountSecurityScreen(
@@ -24,6 +25,7 @@ fun EntryProviderScope<SettingsGraph>.accountSecurityDestination(
             onNavigateToSetupUnlockScreen = onNavigateToSetupUnlockScreen,
             onNavigateToManageDevices = onNavigateToManageDevices,
             onNavigateToKdfSettings = onNavigateToKdfSettings,
+            onNavigateToChangeMasterPassword = onNavigateToChangeMasterPassword,
         )
     }
 }

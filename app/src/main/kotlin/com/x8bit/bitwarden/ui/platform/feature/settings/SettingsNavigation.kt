@@ -20,6 +20,8 @@ import com.x8bit.bitwarden.ui.platform.feature.settings.about.navigateToAbout
 import com.x8bit.bitwarden.ui.platform.feature.settings.about.navigateToPreAuthAbout
 import com.x8bit.bitwarden.ui.platform.feature.settings.about.preAuthAboutDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.accountSecurityDestination
+import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.changemasterpassword.changeMasterPasswordDestination
+import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.changemasterpassword.navigateToChangeMasterPassword
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.kdfsettings.kdfSettingsDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.kdfsettings.navigateToKdfSettings
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.navigateToAccountSecurity
@@ -92,9 +94,14 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
         onNavigateToSetupUnlockScreen = onNavigateToSetupUnlockScreen,
         onNavigateToManageDevices = onNavigateToManageDevices,
         onNavigateToKdfSettings = { navigationController.navigateToKdfSettings() },
+        onNavigateToChangeMasterPassword = {
+            navigationController.navigateToChangeMasterPassword()
+        },
     )
     // The encryption key settings of this fork, which upstream has only in the web vault.
     kdfSettingsDestination(onNavigateBack = { navigationController.navigateBack() })
+    // Changing the master password, which upstream leaves to the web vault.
+    changeMasterPasswordDestination(onNavigateBack = { navigationController.navigateBack() })
     appearanceDestination(
         onNavigateBack = { navigationController.navigateBack() },
     )
