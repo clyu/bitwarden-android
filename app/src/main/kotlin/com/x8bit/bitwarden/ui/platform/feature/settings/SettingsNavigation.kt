@@ -25,6 +25,8 @@ import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.changema
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.kdfsettings.kdfSettingsDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.kdfsettings.navigateToKdfSettings
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.navigateToAccountSecurity
+import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.vaultdevices.navigateToVaultDevices
+import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.vaultdevices.vaultDevicesDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.appearance.appearanceDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.appearance.navigateToAppearance
 import com.x8bit.bitwarden.ui.platform.feature.settings.appearance.navigateToPreAuthAppearance
@@ -97,11 +99,14 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
         onNavigateToChangeMasterPassword = {
             navigationController.navigateToChangeMasterPassword()
         },
+        onNavigateToVaultDevices = { navigationController.navigateToVaultDevices() },
     )
     // The encryption key settings of this fork, which upstream has only in the web vault.
     kdfSettingsDestination(onNavigateBack = { navigationController.navigateBack() })
     // Changing the master password, which upstream leaves to the web vault.
     changeMasterPasswordDestination(onNavigateBack = { navigationController.navigateBack() })
+    // The devices that share the vault folder, one of which can be retired.
+    vaultDevicesDestination(onNavigateBack = { navigationController.navigateBack() })
     appearanceDestination(
         onNavigateBack = { navigationController.navigateBack() },
     )
