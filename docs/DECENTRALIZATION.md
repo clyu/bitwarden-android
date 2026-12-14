@@ -250,28 +250,29 @@ change it in the browser extension, and rotate the user key there along with it 
 The app does not rotate the user key. Upstream does that in the web vault only, and the client of
 the SDK that does it (`user_crypto_management()`) sends its requests itself, which do not reach
 the local vault here (see "Changing how the master key is derived"). The browser extension does it,
-along with a change of the master password (`docs/DESIGN.md` of `local-vault-rs`, "Rotating the
-user key", and `apps/browser/src/local-vault/README.md` of the extension): a new user key, with
-which the private key of the account, every item and every folder are encrypted again, and which
-the new master password unlocks.
+along with a change of the master password, or, for an account of encryption version 2, without one
+as well (`docs/DESIGN.md` of `local-vault-rs`, "Rotating the user key", and
+`apps/browser/src/local-vault/README.md` of the extension): a new user key, with which the private
+key of the account, every item and every folder are encrypted again, and which the new master
+password unlocks, or the one that the account keeps.
 
 The app takes such a rotation with one change of its own. Once it has come to the device in the
 vault folder, the local vault refuses the tokens that it issued before it: the next request of the
 app is answered with a 401, and the refresh token that the app then asks for another token with is
 refused (`invalid_grant`), which logs the account out, as upstream does when a session ends
 (`AuthTokenManager`, `AuthRepositoryImpl.refreshAccessTokenSynchronously`). The app thus writes
-nothing with the user key before, which it still has, and the new master password logs in to the
-account with the new key.
+nothing with the user key before, which it still has, and the master password, the new one if the
+rotation changed it, logs in to the account with the new key.
 
 That logout is a soft one, after which upstream keeps the PIN: the user key encrypted with it,
 which is the key before. Kept, it would unlock the account to that key once the account is locked
-again, after it was logged in to with the new master password, and the app would write with that
-key, with a token that the local vault takes: an item that it then adds or changes cannot be
-decrypted with the new key, but can be with an earlier master password. So a soft logout for an
-`invalid_grant` does not keep the PIN (`UserLogoutManagerImpl.softLogout`), which has to be set
-again. The local vault refuses a refresh token only for a rotation, or for an account that it no
-longer has, as its tokens do not expire. The browser extension logs out for good in that case,
-which does not keep the PIN either.
+again, after it was logged in to with the master password, and the app would write with that key,
+with a token that the local vault takes: an item that it then adds or changes cannot be decrypted
+with the new key, but can be by whoever the rotation is to lock out, who knows an earlier master
+password or has the key before. So a soft logout for an `invalid_grant` does not keep the PIN
+(`UserLogoutManagerImpl.softLogout`), which has to be set again. The local vault refuses a refresh
+token only for a rotation, or for an account that it no longer has, as its tokens do not expire.
+The browser extension logs out for good in that case, which does not keep the PIN either.
 
 What the app changes before the rotation comes to it is lost, and an item that it adds then cannot
 be decrypted with the new key: the files of the vault say with which key each version was written,
@@ -326,7 +327,10 @@ DESIGN.md). In the app:
 3. **No feature flags are reported.** `LocalVaultFeatureFlagsTest` checks that every flag of the
    app is off by default, and that the flags that the local vault lists for the app
    (`flagsThatMustBeOff`) are still there. Some of them hand a step to the SDK, such as prelogin
-   (`pm-27060-password-prelogin-from-sdk`), which would then fail.
+   (`pm-27060-password-prelogin-from-sdk`) and registration (`pm-27278-v2-password-registration`),
+   which would then fail. The app therefore registers accounts with keys of encryption version 1,
+   while the browser extension, whose SDK reaches the local vault, registers them with those of
+   version 2. The app uses accounts of either version.
 
 Separately, the app is told that the network is always connected. The app checks the network
 before some operations and refuses them when offline, which makes no sense for a vault that is
